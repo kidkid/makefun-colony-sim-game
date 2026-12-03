@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bramblewick Colony — a colony sim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header id="topbar">
+  <h1>🌲 Bramblewick <span>Colony</span></h1>
+  <span id="dayLabel">Day 1 · Spring</span>
+  <span id="clock">06:00</span>
+  <span class="spacer"></span>
+  <button id="buildBtn" title="Build menu (B)">🔨 Build [B]</button>
+  <span id="speedBtns">
+    <button data-speed="1" title="Normal speed (1)">1×</button>
+    <button data-speed="2" title="Fast (2)">2×</button>
+    <button data-speed="3" title="Very fast (3)">4×</button>
+  </span>
+  <button id="pauseBtn" title="Pause (Space)">⏸️ Pause</button>
+  <button id="muteBtn" title="Mute (M)">🔊</button>
+  <button id="helpBtn" title="Help (H)">❓ Help</button>
+</header>
+<div id="main">
+  <div id="mapwrap">
+    <canvas id="game"></canvas>
+    <div id="buildMenu">
+      <h2>🔨 Build <button id="closeBuild">✕</button></h2>
+      <div id="buildGrid"></div>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Pick a building, then click a tile. Right-click cancels. Hotkeys 1–9 work while this menu is open.</p>
+    </div>
+    <div id="eventModal" class="hidden">
+      <h2 id="eventTitle"></h2>
+      <p id="eventText"></p>
+      <div id="eventChoices"></div>
+    </div>
+    <div id="notice" class="hidden"></div>
+  </div>
+  <aside id="sidebar">
+    <h2>Resources</h2>
+    <div id="resList"></div>
+    <h2>Settlement</h2>
+    <div id="popLine"></div>
+    <div class="morale-wrap"><span>😊 Morale</span><div class="morale-bar"><div id="moraleFill"></div></div><b id="moraleNum">68</b></div>
+    <h2>Colonists</h2>
+    <div id="colonistList"></div>
+    <h2>Objective</h2>
+    <div id="objective"></div>
+    <h2>Selected</h2>
+    <div id="selectedBox"></div>
+    <div id="marketBox">
+      <h2>Market</h2>
+      <button id="buyWood">Buy 20 🪵 (10 🪙)</button>
+      <button id="buyStone">Buy 15 🪨 (8 🪙)</button>
+      <button id="sellFood">Sell 10 🌾 (+6 🪙)</button>
+    </div>
+    <h2>Colony log</h2>
+    <div id="logList"></div>
+  </aside>
+</div>
+<div id="startOverlay" class="overlay">
+  <div class="card">
+    <h1>🌲 Bramblewick Colony</h1>
+    <p>Found a settlement in a wild valley. Raise cottages, fell timber, break stone, grow food — and keep every colonist fed through the winter.</p>
+    <p><b>Goal:</b> reach <b>12 colonists</b> and stockpile <b>150 food</b>. If the food runs out, colonists leave. If everyone leaves, Bramblewick falls.</p>
+    <ul>
+      <li><b>Click</b> a tile to inspect it; <b>B</b> opens the build menu; click a building, then a tile, to raise it.</li>
+      <li><b>Space</b> pauses · <b>1 / 2 / 3</b> set speed · <b>right-click</b> cancels · <b>M</b> mutes · <b>H</b> help.</li>
+      <li>Lumber Camps earn more near trees, Quarries near rocks, Farms on fertile soil — and nothing grows in Winter.</li>
+    </ul>
+    <button id="startBtn" class="big-btn">Found Bramblewick →</button>
+  </div>
+</div>
+<div id="endOverlay" class="overlay hidden">
+  <div class="card">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <button id="restartBtn" class="big-btn">Found a new colony ↻</button>
+  </div>
+</div>
+<div id="helpOverlay" class="overlay hidden">
+  <div class="card">
+    <h2>How to play</h2>
+    <ul>
+      <li>Colonists work on their own: build a Lumber Camp, Quarry or Farm and an idle settler walks over and gets to work, then hauls the yield to the Town Hall.</li>
+      <li>Every colonist eats 1 food a day. Build Farms in Spring and Summer; stockpile before Winter, when farms sleep.</li>
+      <li>Houses raise the population cap; newcomers arrive when there is room, food and hope.</li>
+      <li>The Workshop turns wood + stone into Tools; each Tool speeds all work by 8%.</li>
+      <li>The Market sells surplus food for gold at dawn and lets you buy wood and stone.</li>
+      <li>Events arrive at dawn with a choice — a trader, wolves, a storm, a bard. A Watchtower keeps the wolves away.</li>
+      <li>Win by reaching 12 colonists and 150 food. Lose if the last colonist walks away.</li>
+    </ul>
+    <button id="closeHelp" class="big-btn">Back to the colony</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
